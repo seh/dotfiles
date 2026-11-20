@@ -29,7 +29,7 @@ flakeLib.mkFeature "kitty" {
         "f8" = "launch --stdin-source=@last_visited_cmd_output --stdin-add-formatting --type=os-window less -R";
         "shift+f8" = "launch --stdin-source=@last_visited_cmd_output --type=clipboard";
         "shift+f9" = "launch --stdin-source=@last_cmd_output --type=clipboard";
-        "ctrl+shift+f4" = "save_as_session --base-dir=\${HOME} --use-foreground-process .";
+        "ctrl+shift+f4" = "save_as_session --base-dir=\${HOME} --os-window-geometry --use-foreground-process .";
 
         # Application-specific
         # (None for now)
