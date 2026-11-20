@@ -10,7 +10,12 @@ flakeLib.mkFeature "kubernetes" {
         fluxcd
         k3d
         kind
-        kpt
+        # TODO(seh): Install this package again once it stops
+        # vendoring a prebuilt "libwasmtime.a" archive, which Go now
+        # rejects because it contains an LLVM bitcode section.
+        #
+        # See https://github.com/kptdev/kpt/issues/4866.
+        #kpt
         kubernetes-helm
         kustomize
       ]
