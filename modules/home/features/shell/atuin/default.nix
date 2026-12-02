@@ -43,14 +43,6 @@ flakeLib.mkFeature "shell/atuin" {
           enabled = true;
         };
         daemon = {
-          # Home Manager places the daemon's socket in a directory
-          # that Atuin doesn't create automatically, so the daemon
-          # can't start there. Place it in Atuin's newer data
-          # directory instead, which Atuin creates whenever it loads
-          # its settings.
-          #
-          # See https://github.com/nix-community/home-manager/issues/10165.
-          socket_path = "${config.home.homeDirectory}/.atuin/data/daemon.sock";
           # Exchange history with the hosted service a few times
           # per day, rather than every few minutes by default.
           sync_frequency = "3h";
