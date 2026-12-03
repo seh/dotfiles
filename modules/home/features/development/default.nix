@@ -9,6 +9,7 @@ flakeLib.mkFeature "development" {
     "dev/containers"
     "dev/coverage"
     "dev/diffnav"
+    "dev/hunk"
     "editor/helix"
     "net/http-clients"
     "net/local-tls"
