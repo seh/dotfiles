@@ -8,7 +8,6 @@ flakeLib.mkFeature "development" {
     "dev/bazel"
     "dev/containers"
     "dev/coverage"
-    "dev/diffnav"
     "dev/hunk"
     "editor/helix"
     "net/http-clients"
