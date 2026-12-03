@@ -17,9 +17,15 @@ flakeLib.mkFeature "nh" {
       // (
         let
           hostName = "local";
+          inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
         in {
-          darwinFlake = lib.mkDefault (".#darwinConfigurations." + hostName);
-          osFlake = lib.mkDefault (".#nixosConfigurations." + hostName);
+          # Set a default configuration only for the "nh" subcommand
+          # that builds for this host's operating system: "nh darwin"
+          # on macOS, and "nh os" on Linux.
+          darwinFlake = lib.mkIf isDarwin (lib.mkDefault (".#darwinConfigurations." + hostName));
+          # NB: We don't distinguish NixOS here from other Linux-based
+          # operating system distributions.
+          osFlake = lib.mkIf isLinux (lib.mkDefault (".#nixosConfigurations." + hostName));
         }
       );
   };
