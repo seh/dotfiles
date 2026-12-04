@@ -157,7 +157,7 @@ flakeLib.mkFeature "model-agent/claude" {
                 ++ lib.optional (config.dotfiles._resolved.inEffect "lang/cue/tools") {
                   # CUE files
                   patterns = ["*.cue"];
-                  command = ''${lib.getExe pkgs.cue} fmt --files -- ${receiveInputFilePath}'';
+                  command = ''${lib.getExe config.dotfiles.lang.cue.tools.formatFileProgram} ${receiveInputFilePath}'';
                 }
                 ++ lib.optional (config.dotfiles._resolved.inEffect "lang/go/tools") {
                   # Go files
