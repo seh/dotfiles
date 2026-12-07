@@ -13,9 +13,8 @@ flakeLib.mkFeature "lang/lua/tools" {
         description = ''
           Path to the canonical "stylua.toml" file for this user. The
           "lang/lua/tools" feature deploys it as the
-          "~/.config/stylua/stylua.toml" file and the Claude Code hook
-          passes it to the "stylua" program via the "--config-path"
-          flag. Hosts may set this to a host-local file.
+          "~/.config/stylua/stylua.toml" file. Hosts may set this to a
+          host-local file.
         '';
       };
     };
