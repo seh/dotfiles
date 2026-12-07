@@ -1,6 +1,7 @@
 {flakeLib, ...}:
 flakeLib.mkFeature "model-agent/opencode" {
   homeManager = {
+    config,
     lib,
     pkgs,
     ...
@@ -25,6 +26,13 @@ flakeLib.mkFeature "model-agent/opencode" {
               "$FILE"
             ];
             extensions = [".nix"];
+          };
+          cue = flakeLib.onlyWhen config ["lang/cue/tools"] {
+            command = [
+              (lib.getExe config.dotfiles.lang.cue.tools.formatFileProgram)
+              "$FILE"
+            ];
+            extensions = [".cue"];
           };
           gofumpt = {
             command = [
