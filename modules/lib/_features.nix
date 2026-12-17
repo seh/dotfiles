@@ -223,11 +223,12 @@
   in
     if unknownKeys == []
     then null
-    else throw ''mkFeature: the feature "${name}" passes ${
-        if lib.length unknownKeys == 1
-        then "the key ${enumerateNames unknownKeys}, which matches no module class"
-        else "the keys ${enumerateNames unknownKeys}, which match no module classes"
-      }; nothing ever reads a body stored under such a key. The accepted keys are ${enumerateNames classNames}, plus the reserved ${enumerateNames reservedKeys} keys.'';
+    else
+      throw ''mkFeature: the feature "${name}" passes ${
+          if lib.length unknownKeys == 1
+          then "the key ${enumerateNames unknownKeys}, which matches no module class"
+          else "the keys ${enumerateNames unknownKeys}, which match no module classes"
+        }; nothing ever reads a body stored under such a key. The accepted keys are ${enumerateNames classNames}, plus the reserved ${enumerateNames reservedKeys} keys.'';
 in {
   # In addition to the per-class bodies described in this file's
   # header, the "mkFeature" function recognizes four reserved keys:
@@ -333,11 +334,12 @@ in {
       if args ? supportedPlatforms && !(isListOfStrings args.supportedPlatforms)
       then throw ''mkFeature: the feature "${name}" passes a "supportedPlatforms" value that is not a list of strings. Pass the Nixpkgs system identifiers on which the feature may activate.''
       else if declaredBadPlatforms != []
-      then throw ''mkFeature: the feature "${name}" declares support for ${enumerateNames declaredBadPlatforms}, which ${
-          if lib.length declaredBadPlatforms == 1
-          then "matches no platform"
-          else "match no platforms"
-        } that nixpkgs recognizes (the "lib.systems.doubles.all" list).''
+      then
+        throw ''mkFeature: the feature "${name}" declares support for ${enumerateNames declaredBadPlatforms}, which ${
+            if lib.length declaredBadPlatforms == 1
+            then "matches no platform"
+            else "match no platforms"
+          } that nixpkgs recognizes (the "lib.systems.doubles.all" list).''
       else if args ? preconditions && args.preconditions != null && !(isPreconditionList args.preconditions)
       then throw ''mkFeature: the feature "${name}" passes a "preconditions" value that is not a list of preconditions. Each entry is either a bare feature or interest name, or a group "{ anyOf = [ "<name>" ... ]; }" satisfied when any one member is active.''
       else if emptyGroup != null
@@ -345,19 +347,21 @@ in {
       else if args ? implies && args.implies != null && !(isImpliesList args.implies)
       then throw ''mkFeature: the feature "${name}" passes an "implies" value that is not a list of edge declarations. Each entry is either a bare target-feature name or a record "{ name = "<target>"; supportedPlatforms = [<systems>]; }" for an edge present only on the listed platforms.''
       else if impliesBadPlatforms != []
-      then throw ''mkFeature: the feature "${name}" declares an "implies" edge supporting ${enumerateNames impliesBadPlatforms}, which ${
-          if lib.length impliesBadPlatforms == 1
-          then "matches no platform"
-          else "match no platforms"
-        } that nixpkgs recognizes (the "lib.systems.doubles.all" list).''
+      then
+        throw ''mkFeature: the feature "${name}" declares an "implies" edge supporting ${enumerateNames impliesBadPlatforms}, which ${
+            if lib.length impliesBadPlatforms == 1
+            then "matches no platform"
+            else "match no platforms"
+          } that nixpkgs recognizes (the "lib.systems.doubles.all" list).''
       else if args ? unfreePackages && !(isListOfStrings args.unfreePackages)
       then throw ''mkFeature: the feature "${name}" passes an "unfreePackages" value that is not a list of strings. Pass the unfree packages this feature installs, each spelled as the string that "lib.getName" yields for the package.''
       else if unfreeNonLiteralNames != []
-      then throw ''mkFeature: the feature "${name}" lists ${enumerateNames unfreeNonLiteralNames} among its unfree packages, which ${
-          if lib.length unfreeNonLiteralNames == 1
-          then "is not a literal package name"
-          else "are not literal package names"
-        }. Spell out each name: the empty name matches no package, and a name interpolated from a package demands a package set at registration time, where none is available.''
+      then
+        throw ''mkFeature: the feature "${name}" lists ${enumerateNames unfreeNonLiteralNames} among its unfree packages, which ${
+            if lib.length unfreeNonLiteralNames == 1
+            then "is not a literal package name"
+            else "are not literal package names"
+          }. Spell out each name: the empty name matches no package, and a name interpolated from a package demands a package set at registration time, where none is available.''
       else checkBodyKeys name bodies
     );
     registration = mkFeatureRegistration name bodies;

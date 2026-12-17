@@ -438,17 +438,19 @@
     suppliedPlatform = args.pkgs.stdenv.hostPlatform.system;
   in
     if missing != []
-    then throw ''${constructor}: ${
-        if lib.length missing == 1
-        then "this call omits the required argument ${enumerateNames missing}, which has no default"
-        else "this call omits the required arguments ${enumerateNames missing}, which have no defaults"
-      }. The accepted arguments are ${enumerateNames accepted}.''
+    then
+      throw ''${constructor}: ${
+          if lib.length missing == 1
+          then "this call omits the required argument ${enumerateNames missing}, which has no default"
+          else "this call omits the required arguments ${enumerateNames missing}, which have no defaults"
+        }. The accepted arguments are ${enumerateNames accepted}.''
     else if unknown != []
-    then throw ''${constructor}: ${
-        if lib.length unknown == 1
-        then "this constructor does not accept the argument ${enumerateNames unknown}"
-        else "this constructor does not accept the arguments ${enumerateNames unknown}"
-      }. The accepted arguments are ${enumerateNames accepted}.''
+    then
+      throw ''${constructor}: ${
+          if lib.length unknown == 1
+          then "this constructor does not accept the argument ${enumerateNames unknown}"
+          else "this constructor does not accept the arguments ${enumerateNames unknown}"
+        }. The accepted arguments are ${enumerateNames accepted}.''
     else if hostPlatform != null && args ? pkgs && suppliedPlatform != hostPlatform
     then throw ''${constructor}: "hostPlatform" specifies the platform "${hostPlatform}" while the supplied "pkgs" builds for "${suppliedPlatform}". The two must agree, since the configuration declares the first while drawing its packages and resolving its features from the second. Either omit "pkgs" and let this constructor instantiate a package set for "${hostPlatform}", or supply one built for "${hostPlatform}".''
     else configuration;
